@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>BIGGEST VIRAL VIDEO BUNDLE — Pritam mishara</title>
-  <link rel="preconnect" href="https://superprofile.bio" crossorigin />
-  <link rel="dns-prefetch" href="https://superprofile.bio" />
+  <link rel="preconnect" href="https://checkout.razorpay.com" crossorigin />
+  <link rel="dns-prefetch" href="https://checkout.razorpay.com" />
   <link rel="preconnect" href="https://connect.facebook.net" crossorigin />
   <link rel="dns-prefetch" href="https://connect.facebook.net" />
 
@@ -69,7 +69,7 @@
       color: var(--text-primary);
       line-height: 1.55;
       -webkit-font-smoothing: antialiased;
-      padding-bottom: 118px;
+      padding-bottom: 128px;
     }
 
     .cf-container {
@@ -482,11 +482,11 @@
       border-radius: var(--radius-md);
     }
 
-    /* Recent Purchase Toast ("Abhi Isne Khareeda" — Distinct Green Card, Compact & With Location) */
+    /* Recent Purchase Toast ("Abhi Isne Khareeda") */
     .cf-purchase-toast {
       position: fixed;
       left: 50%;
-      bottom: 108px;
+      bottom: 116px;
       transform: translate(-50%, 14px);
       width: auto;
       max-width: 340px;
@@ -547,7 +547,7 @@
       cursor: pointer;
     }
 
-    /* Always-Visible Fixed Bottom Bar (Amount total + Discount + BUY NOW ->) */
+    /* Always-Visible Fixed Bottom Bar */
     .cf-sticky-bar {
       position: fixed !important;
       left: 0 !important;
@@ -611,35 +611,18 @@
       border-radius: var(--radius-pill);
     }
 
-    .cf-sticky-btn {
-      width: 100%;
-      background: var(--btn-dark);
-      color: #ffffff;
-      border: none;
-      border-radius: var(--radius-md);
-      padding: 13px 18px;
-      font-size: 14px;
-      font-weight: 700;
-      letter-spacing: 0.03em;
-      cursor: pointer;
+    .cf-razorpay-wrap {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      transition: background 0.15s ease, transform 0.1s ease;
+      justify-content: center;
+      min-height: 44px;
+      width: 100%;
     }
 
-    .cf-sticky-btn:hover {
-      background: var(--btn-dark-hover);
-    }
-
-    .cf-sticky-btn:active {
-      transform: scale(0.99);
-    }
-
-    .cf-btn-arrow {
-      font-size: 17px;
-      line-height: 1;
-      font-weight: 600;
+    .cf-razorpay-wrap form {
+      width: 100%;
+      display: flex;
+      justify-content: center;
     }
 
     /* Policy Modal */
@@ -800,7 +783,7 @@ Get instant access to a massive collection of Hindi entertainment and viral albu
     <span id="recentPurchaseText">Abhi Amit (Jaipur) ne ₹99 ka bundle khareeda</span>
   </div>
 
-  <!-- Always-Visible Fixed Bottom Bar (Amount total + ₹699 ₹99 + Discount + BUY NOW ->) -->
+  <!-- Always-Visible Fixed Bottom Bar (Amount total + ₹699 ₹99 + Discount + Razorpay Payment Button) -->
   <div class="cf-sticky-bar" id="alwaysBuyNowBar">
     <div class="cf-sticky-inner">
       <div class="cf-amount-row">
@@ -811,10 +794,9 @@ Get instant access to a massive collection of Hindi entertainment and viral albu
           <span class="cf-sticky-discount" id="stickyDiscountText">86% OFF</span>
         </div>
       </div>
-      <button type="button" class="cf-sticky-btn" id="stickyBuyBtn" onclick="triggerDirectCheckout()">
-        <span>BUY NOW</span>
-        <span class="cf-btn-arrow">→</span>
-      </button>
+      <div class="cf-razorpay-wrap" id="razorpayButtonWrapper" onclick="trackInitiateCheckoutOnce()">
+        <form><script src="https://checkout.razorpay.com/v1/payment-button.js" data-payment_button_id="pl_UAHYaTCn6KUFDu" async></script></form>
+      </div>
     </div>
   </div>
 
@@ -834,7 +816,7 @@ Get instant access to a massive collection of Hindi entertainment and viral albu
     // LOCKED TECHNICAL INTEGRATIONS (Protected & Hard-Coded)
     // =========================================================================
     const LOCKED_CONFIG = Object.freeze({
-      checkoutUrl: "https://superprofile.bio/vp/yjQYvP_k?checkout=true",
+      razorpayPaymentButtonId: "pl_UAHYaTCn6KUFDu",
       pixelIds: ["1772759943801625", "1921547002553870", "1209914738660321", "2359502918180205"],
       deliveryLinkBase64: "aHR0cHM6Ly9kcml2ZS5nb29nbGUuY29t",
       flashSaleSeconds: 15 * 60 // 15 minutes flash sale countdown
@@ -890,7 +872,7 @@ Get instant access to a massive collection of Hindi entertainment and viral albu
     ];
 
     const state = { ...DEFAULT_STATE };
-    let isRedirectingToCheckout = false;
+    let initiateCheckoutTracked = false;
 
     function trackMetaEvent(eventName, params = {}) {
       try {
@@ -902,10 +884,9 @@ Get instant access to a massive collection of Hindi entertainment and viral albu
       }
     }
 
-    // Immediate Checkout Redirect (Zero Delay, No Webhook Block)
-    function triggerDirectCheckout() {
-      if (isRedirectingToCheckout) return;
-      isRedirectingToCheckout = true;
+    function trackInitiateCheckoutOnce() {
+      if (initiateCheckoutTracked) return;
+      initiateCheckoutTracked = true;
 
       const amountVal = Number(state.price) || 99;
       trackMetaEvent("InitiateCheckout", {
@@ -913,12 +894,18 @@ Get instant access to a massive collection of Hindi entertainment and viral albu
         currency: "INR",
         content_name: state.title
       });
+    }
 
-      try {
-        window.location.replace(LOCKED_CONFIG.checkoutUrl);
-      } catch (e) {
-        window.location.href = LOCKED_CONFIG.checkoutUrl;
-      }
+    function setupRazorpayBlurFallback() {
+      const wrapper = document.getElementById("razorpayButtonWrapper");
+      if (!wrapper) return;
+
+      window.addEventListener("blur", function () {
+        const activeEl = document.activeElement;
+        if (activeEl && wrapper.contains(activeEl)) {
+          trackInitiateCheckoutOnce();
+        }
+      });
     }
 
     function readQueryStatusCaseInsensitive(params) {
@@ -1240,6 +1227,7 @@ Get instant access to a massive collection of Hindi entertainment and viral albu
     // Initialize Storefront
     document.addEventListener("DOMContentLoaded", function () {
       renderStorefront();
+      setupRazorpayBlurFallback();
       checkPaymentReturnAndUnlock();
       startFlashSaleTimer();
       startRecentPurchaseNotifications();
