@@ -69,7 +69,7 @@
       color: var(--text-primary);
       line-height: 1.55;
       -webkit-font-smoothing: antialiased;
-      padding-bottom: 128px;
+      padding-bottom: 104px;
     }
 
     .cf-container {
@@ -486,7 +486,7 @@
     .cf-purchase-toast {
       position: fixed;
       left: 50%;
-      bottom: 116px;
+      bottom: 88px;
       transform: translate(-50%, 14px);
       width: auto;
       max-width: 340px;
@@ -567,62 +567,71 @@
     .cf-sticky-inner {
       max-width: 480px;
       margin: 0 auto;
-      padding: 10px 16px 12px;
+      padding: 10px 16px;
     }
 
-    .cf-amount-row {
+    .cf-bottom-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 8px;
-      font-size: 13px;
+      gap: 12px;
+      min-height: 44px;
+    }
+
+    .cf-price-left {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
     }
 
     .cf-amount-label {
       color: var(--text-muted);
+      font-size: 11.5px;
       font-weight: 500;
+      line-height: 1.2;
     }
 
     .cf-amount-values {
       display: flex;
       align-items: center;
-      gap: 7px;
+      gap: 6px;
+      flex-wrap: wrap;
     }
 
     .cf-sticky-mrp {
       color: var(--text-muted);
       text-decoration: line-through;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 500;
     }
 
     .cf-sticky-price {
       color: var(--text-primary);
-      font-size: 15px;
+      font-size: 16px;
       font-weight: 800;
     }
 
     .cf-sticky-discount {
       background: var(--success-bg);
       color: var(--success-green);
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 700;
       padding: 2px 7px;
       border-radius: var(--radius-pill);
     }
 
-    .cf-razorpay-wrap {
+    .cf-razorpay-right {
+      flex-shrink: 0;
       display: flex;
       align-items: center;
-      justify-content: center;
-      min-height: 44px;
-      width: 100%;
+      justify-content: flex-end;
     }
 
-    .cf-razorpay-wrap form {
-      width: 100%;
+    .cf-razorpay-right form {
+      margin: 0;
       display: flex;
-      justify-content: center;
+      align-items: center;
     }
 
     /* Policy Modal */
@@ -783,19 +792,21 @@ Get instant access to a massive collection of Hindi entertainment and viral albu
     <span id="recentPurchaseText">Abhi Amit (Jaipur) ne ₹99 ka bundle khareeda</span>
   </div>
 
-  <!-- Always-Visible Fixed Bottom Bar (Amount total + ₹699 ₹99 + Discount + Razorpay Payment Button) -->
+  <!-- Always-Visible Fixed Bottom Bar (Left: Amount + Discount | Right: Razorpay Button) -->
   <div class="cf-sticky-bar" id="alwaysBuyNowBar">
     <div class="cf-sticky-inner">
-      <div class="cf-amount-row">
-        <span class="cf-amount-label">Amount total</span>
-        <div class="cf-amount-values">
-          <span class="cf-sticky-mrp" id="stickyMrpText">₹699</span>
-          <span class="cf-sticky-price" id="stickyPriceText">₹99</span>
-          <span class="cf-sticky-discount" id="stickyDiscountText">86% OFF</span>
+      <div class="cf-bottom-row">
+        <div class="cf-price-left">
+          <span class="cf-amount-label">Amount total</span>
+          <div class="cf-amount-values">
+            <span class="cf-sticky-price" id="stickyPriceText">₹99</span>
+            <span class="cf-sticky-mrp" id="stickyMrpText">₹699</span>
+            <span class="cf-sticky-discount" id="stickyDiscountText">86% OFF</span>
+          </div>
         </div>
-      </div>
-      <div class="cf-razorpay-wrap" id="razorpayButtonWrapper" onclick="trackInitiateCheckoutOnce()">
-        <form><script src="https://checkout.razorpay.com/v1/payment-button.js" data-payment_button_id="pl_UAHYaTCn6KUFDu" async></script></form>
+        <div class="cf-razorpay-right" id="razorpayButtonWrapper" onclick="trackInitiateCheckoutOnce()">
+          <form><script src="https://checkout.razorpay.com/v1/payment-button.js" data-payment_button_id="pl_UAHYaTCn6KUFDu" async></script></form>
+        </div>
       </div>
     </div>
   </div>
