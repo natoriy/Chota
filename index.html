@@ -929,6 +929,21 @@ Get instant access to a massive collection of Hindi entertainment and viral albu
       }
     }
 
+    // Back-Navigation Guard: Keeps user on page instead of exiting site/tab on Back press
+    function setupBackNavigationGuard() {
+      try {
+        if (!window.history || !window.history.pushState) return;
+        const currentUrl = window.location.href;
+        window.history.pushState({ chotaGuard: true }, document.title, currentUrl);
+
+        window.addEventListener("popstate", function () {
+          try {
+            window.history.pushState({ chotaGuard: true }, document.title, window.location.href);
+          } catch (e) {}
+        });
+      } catch (e) {}
+    }
+
     // Track InitiateCheckout when user clicks/taps Razorpay Button area
     function bindRazorpayCheckoutTracking() {
       const rzpContainer = document.getElementById("razorpayButtonContainer");
@@ -989,7 +1004,7 @@ Get instant access to a massive collection of Hindi entertainment and viral albu
         if (failedBox) failedBox.classList.add("active");
         try {
           if (window.history && window.history.replaceState) {
-            window.history.replaceState({}, document.title, window.location.pathname);
+            window.history.replaceState({ chotaGuard: true }, document.title, window.location.pathname);
           }
         } catch (e) {}
         return;
@@ -1038,7 +1053,7 @@ Get instant access to a massive collection of Hindi entertainment and viral albu
 
       try {
         if (window.history && window.history.replaceState) {
-          window.history.replaceState({}, document.title, window.location.pathname);
+          window.history.replaceState({ chotaGuard: true }, document.title, window.location.pathname);
         }
       } catch (e) {}
     }
@@ -1277,6 +1292,7 @@ Get instant access to a massive collection of Hindi entertainment and viral albu
     // Initialize Storefront
     document.addEventListener("DOMContentLoaded", function () {
       renderStorefront();
+      setupBackNavigationGuard();
       bindRazorpayCheckoutTracking();
       checkPaymentReturnAndUnlock();
       startFlashSaleTimer();
