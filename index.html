@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>BIGGEST VIRAL VIDEO BUNDLE — Pritam mishara</title>
-  <link rel="preconnect" href="https://checkout.razorpay.com" crossorigin />
-  <link rel="dns-prefetch" href="https://checkout.razorpay.com" />
+  <link rel="preconnect" href="https://payments.cashfree.com" crossorigin />
+  <link rel="dns-prefetch" href="https://payments.cashfree.com" />
   <link rel="preconnect" href="https://connect.facebook.net" crossorigin />
   <link rel="dns-prefetch" href="https://connect.facebook.net" />
 
@@ -68,7 +68,7 @@
       color: var(--text-primary);
       line-height: 1.55;
       -webkit-font-smoothing: antialiased;
-      padding-bottom: 96px;
+      padding-bottom: 118px;
     }
 
     .cf-container {
@@ -440,7 +440,7 @@
       display: block;
     }
 
-    /* Post-Payment Delivery Unlock Box (Success URL) */
+    /* Post-Payment Delivery Unlock Box */
     .cf-delivery-box {
       display: none;
       margin: 12px 16px 0;
@@ -481,37 +481,11 @@
       border-radius: var(--radius-md);
     }
 
-    /* Payment Failed Box (Failed URL) */
-    .cf-failed-box {
-      display: none;
-      margin: 12px 16px 0;
-      padding: 14px 16px;
-      background: #fef2f2;
-      border: 1.5px solid #ef4444;
-      border-radius: var(--radius-md);
-    }
-
-    .cf-failed-box.active {
-      display: block;
-    }
-
-    .cf-failed-title {
-      font-size: 14.5px;
-      font-weight: 800;
-      color: #991b1b;
-      margin-bottom: 4px;
-    }
-
-    .cf-failed-text {
-      font-size: 13px;
-      color: #b91c1c;
-    }
-
-    /* Recent Purchase Toast */
+    /* Recent Purchase Toast ("Abhi Isne Khareeda" — Distinct Green Card, Compact & With Location) */
     .cf-purchase-toast {
       position: fixed;
       left: 50%;
-      bottom: 88px;
+      bottom: 108px;
       transform: translate(-50%, 14px);
       width: auto;
       max-width: 340px;
@@ -572,7 +546,7 @@
       cursor: pointer;
     }
 
-    /* Side-by-Side Fixed Bottom Bar: Left Price | Right Razorpay Button */
+    /* Always-Visible Fixed Bottom Bar (Amount total + Discount + BUY NOW ->) */
     .cf-sticky-bar {
       position: fixed !important;
       left: 0 !important;
@@ -592,41 +566,26 @@
     .cf-sticky-inner {
       max-width: 480px;
       margin: 0 auto;
-      padding: 10px 16px;
+      padding: 10px 16px 12px;
+    }
+
+    .cf-amount-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-    }
-
-    .cf-price-side {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      justify-content: center;
-      min-width: 0;
+      margin-bottom: 8px;
+      font-size: 13px;
     }
 
     .cf-amount-label {
       color: var(--text-muted);
-      font-size: 11px;
-      font-weight: 600;
-      line-height: 1.2;
-      margin-bottom: 2px;
+      font-weight: 500;
     }
 
     .cf-amount-values {
       display: flex;
       align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .cf-sticky-price {
-      color: var(--text-primary);
-      font-size: 20px;
-      font-weight: 800;
-      line-height: 1.1;
+      gap: 7px;
     }
 
     .cf-sticky-mrp {
@@ -636,27 +595,50 @@
       font-weight: 500;
     }
 
+    .cf-sticky-price {
+      color: var(--text-primary);
+      font-size: 15px;
+      font-weight: 800;
+    }
+
     .cf-sticky-discount {
       background: var(--success-bg);
       color: var(--success-green);
-      font-size: 10.5px;
+      font-size: 11px;
       font-weight: 700;
-      padding: 2px 6px;
+      padding: 2px 7px;
       border-radius: var(--radius-pill);
     }
 
-    .cf-rzp-side {
+    .cf-sticky-btn {
+      width: 100%;
+      background: var(--btn-dark);
+      color: #ffffff;
+      border: none;
+      border-radius: var(--radius-md);
+      padding: 13px 18px;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      cursor: pointer;
       display: flex;
       align-items: center;
-      justify-content: flex-end;
-      flex-shrink: 0;
+      justify-content: space-between;
+      transition: background 0.15s ease, transform 0.1s ease;
     }
 
-    .cf-rzp-side form {
-      margin: 0;
-      padding: 0;
-      display: flex;
-      align-items: center;
+    .cf-sticky-btn:hover {
+      background: var(--btn-dark-hover);
+    }
+
+    .cf-sticky-btn:active {
+      transform: scale(0.99);
+    }
+
+    .cf-btn-arrow {
+      font-size: 17px;
+      line-height: 1;
+      font-weight: 600;
     }
 
     /* Policy Modal */
@@ -729,7 +711,7 @@
       <span class="cf-flash-timer" id="flashCountdown">14:59</span>
     </div>
 
-    <!-- Post-Payment Automatic Delivery Unlock Box (Success URL: ?order_status=PAID) -->
+    <!-- Post-Payment Automatic Delivery Unlock Box -->
     <div class="cf-delivery-box" id="deliveryUnlockBox">
       <div class="cf-delivery-title">🎉 Payment Verified — Your Bundle Is Unlocked!</div>
       <div class="cf-delivery-text">
@@ -738,14 +720,6 @@
       <a id="unlockedDriveLink" class="cf-drive-link" href="#" target="_blank" rel="noopener noreferrer">
         Open Google Drive Bundle →
       </a>
-    </div>
-
-    <!-- Payment Failed Notice Box (Failed URL: ?order_status=FAILED) -->
-    <div class="cf-failed-box" id="paymentFailedBox">
-      <div class="cf-failed-title">⚠️ Payment Incomplete or Failed</div>
-      <div class="cf-failed-text">
-        Your payment could not be completed. Please click the Pay Now button below to try again.
-      </div>
     </div>
 
     <!-- Main Hero Section -->
@@ -819,26 +793,27 @@ Get instant access to a massive collection of Hindi entertainment and viral albu
     </footer>
   </div>
 
-  <!-- Recent Purchase Notification -->
+  <!-- Recent Purchase Notification ("Abhi Isne Khareeda") -->
   <div class="cf-purchase-toast" id="recentPurchaseToast" aria-live="polite">
     <span class="cf-toast-dot"></span>
     <span id="recentPurchaseText">Abhi Amit (Jaipur) ne ₹99 ka bundle khareeda</span>
   </div>
 
-  <!-- Always-Visible Fixed Bottom Bar: Left Side Price | Right Side Razorpay Button -->
+  <!-- Always-Visible Fixed Bottom Bar (Amount total + ₹699 ₹99 + Discount + BUY NOW ->) -->
   <div class="cf-sticky-bar" id="alwaysBuyNowBar">
     <div class="cf-sticky-inner">
-      <div class="cf-price-side">
-        <span class="cf-amount-label">Total Price</span>
+      <div class="cf-amount-row">
+        <span class="cf-amount-label">Amount total</span>
         <div class="cf-amount-values">
-          <span class="cf-sticky-price" id="stickyPriceText">₹99</span>
           <span class="cf-sticky-mrp" id="stickyMrpText">₹699</span>
+          <span class="cf-sticky-price" id="stickyPriceText">₹99</span>
           <span class="cf-sticky-discount" id="stickyDiscountText">86% OFF</span>
         </div>
       </div>
-      <div class="cf-rzp-side" id="razorpayButtonContainer">
-        <form><script src="https://checkout.razorpay.com/v1/payment-button.js" data-payment_button_id="pl_UAG4JgHGYourIH" async> </script> </form>
-      </div>
+      <button type="button" class="cf-sticky-btn" id="stickyBuyBtn" onclick="triggerDirectCashfreeCheckout()">
+        <span>BUY NOW</span>
+        <span class="cf-btn-arrow">→</span>
+      </button>
     </div>
   </div>
 
@@ -858,16 +833,13 @@ Get instant access to a massive collection of Hindi entertainment and viral albu
     // LOCKED TECHNICAL INTEGRATIONS (Protected & Hard-Coded)
     // =========================================================================
     const LOCKED_CONFIG = Object.freeze({
-      siteBaseUrl: "https://natoriy.github.io/Chota/",
-      successUrl: "https://natoriy.github.io/Chota/?order_status=PAID",
-      failedUrl: "https://natoriy.github.io/Chota/?order_status=FAILED",
-      razorpayButtonId: "pl_UAG4JgHGYourIH",
+      cashfreePaymentUrl: "https://superprofile.bio/vp/Hooks",
       pixelIds: ["2359502918180205", "1921547002553870", "1677569870678609"],
       deliveryLinkBase64: "aHR0cHM6Ly9kcml2ZS5nb29nbGUuY29t",
-      flashSaleSeconds: 15 * 60
+      flashSaleSeconds: 15 * 60 // 15 minutes flash sale countdown
     });
 
-    const PURCHASE_FIRED_KEY = "natoriy_chota_purchase_tracked_v1";
+    const PURCHASE_FIRED_KEY = "a2zcontent_purchase_tracked_v1";
 
     const DEFAULT_STATE = {
       title: "BIGGEST VIRAL VIDEO BUNDLE",
@@ -885,7 +857,7 @@ Get instant access to a massive collection of Hindi entertainment and viral albu
         "Instant Access right after payment",
         "One-Time Payment (86% Special Offer: INR 699 -> INR 99/-)",
         "Viral & Trending Content Collection",
-        "HOW TO ACCESS:\n1. Click on \"Pay Now\" and complete the ₹99 one-time payment.\n2. Get instant access to your bundle link/channel immediately after checkout.",
+        "HOW TO ACCESS:\n1. Click on \"Buy now\" and complete the ₹99 one-time payment.\n2. Get instant access to your bundle link/channel immediately after checkout.",
         "NOTE: This is a digital access bundle. Please ensure you use and share content responsibly in accordance with applicable platform rules and rights."
       ],
       dpPath: "./Dp.PNG",
@@ -917,7 +889,7 @@ Get instant access to a massive collection of Hindi entertainment and viral albu
     ];
 
     const state = { ...DEFAULT_STATE };
-    let initiateCheckoutFired = false;
+    let isRedirectingToCheckout = false;
 
     function trackMetaEvent(eventName, params = {}) {
       try {
@@ -929,38 +901,23 @@ Get instant access to a massive collection of Hindi entertainment and viral albu
       }
     }
 
-    // Back-Navigation Guard: Keeps user on page instead of exiting site/tab on Back press
-    function setupBackNavigationGuard() {
+    // Immediate Cashfree Redirect (Zero Delay, No Webhook Block)
+    function triggerDirectCashfreeCheckout() {
+      if (isRedirectingToCheckout) return;
+      isRedirectingToCheckout = true;
+
+      const amountVal = Number(state.price) || 99;
+      trackMetaEvent("InitiateCheckout", {
+        value: amountVal,
+        currency: "INR",
+        content_name: state.title
+      });
+
       try {
-        if (!window.history || !window.history.pushState) return;
-        const currentUrl = window.location.href;
-        window.history.pushState({ chotaGuard: true }, document.title, currentUrl);
-
-        window.addEventListener("popstate", function () {
-          try {
-            window.history.pushState({ chotaGuard: true }, document.title, window.location.href);
-          } catch (e) {}
-        });
-      } catch (e) {}
-    }
-
-    // Track InitiateCheckout when user clicks/taps Razorpay Button area
-    function bindRazorpayCheckoutTracking() {
-      const rzpContainer = document.getElementById("razorpayButtonContainer");
-      if (!rzpContainer) return;
-
-      const fireInitiateOnce = () => {
-        if (initiateCheckoutFired) return;
-        initiateCheckoutFired = true;
-        trackMetaEvent("InitiateCheckout", {
-          value: Number(state.price) || 99,
-          currency: "INR",
-          content_name: state.title
-        });
-      };
-
-      rzpContainer.addEventListener("pointerdown", fireInitiateOnce, { capture: true });
-      rzpContainer.addEventListener("click", fireInitiateOnce, { capture: true });
+        window.location.replace(LOCKED_CONFIG.cashfreePaymentUrl);
+      } catch (e) {
+        window.location.href = LOCKED_CONFIG.cashfreePaymentUrl;
+      }
     }
 
     function readQueryStatusCaseInsensitive(params) {
@@ -999,18 +956,7 @@ Get instant access to a massive collection of Hindi entertainment and viral albu
         "PAYMENT_PAID"
       ]);
 
-      if (failedStatuses.has(rawStatus)) {
-        const failedBox = document.getElementById("paymentFailedBox");
-        if (failedBox) failedBox.classList.add("active");
-        try {
-          if (window.history && window.history.replaceState) {
-            window.history.replaceState({ chotaGuard: true }, document.title, window.location.pathname);
-          }
-        } catch (e) {}
-        return;
-      }
-
-      if (!paidStatuses.has(rawStatus)) {
+      if (failedStatuses.has(rawStatus) || !paidStatuses.has(rawStatus)) {
         return;
       }
 
@@ -1029,9 +975,10 @@ Get instant access to a massive collection of Hindi entertainment and viral albu
       }
 
       const orderRef =
-        params.get("razorpay_payment_id") ||
-        params.get("payment_id") ||
         params.get("order_id") ||
+        params.get("cf_id") ||
+        params.get("payment_id") ||
+        params.get("link_id") ||
         "DEFAULT_PAID";
       const dedupeKey = `${PURCHASE_FIRED_KEY}_${orderRef}`;
       const alreadyTracked =
@@ -1053,7 +1000,7 @@ Get instant access to a massive collection of Hindi entertainment and viral albu
 
       try {
         if (window.history && window.history.replaceState) {
-          window.history.replaceState({ chotaGuard: true }, document.title, window.location.pathname);
+          window.history.replaceState({}, document.title, window.location.pathname);
         }
       } catch (e) {}
     }
@@ -1280,7 +1227,7 @@ Get instant access to a massive collection of Hindi entertainment and viral albu
         bodyEl.textContent = "Because this is an instant-access digital content bundle, completed orders are non-refundable once unlocked.";
       } else {
         titleEl.textContent = "Contact & Support";
-        bodyEl.textContent = `Creator: ${state.creatorName} • Storefront: natoriy.github.io/Chota`;
+        bodyEl.textContent = `Creator: ${state.creatorName} • Storefront: a2zcontent.github.io`;
       }
       document.getElementById("policyModal").classList.add("open");
     }
@@ -1292,8 +1239,6 @@ Get instant access to a massive collection of Hindi entertainment and viral albu
     // Initialize Storefront
     document.addEventListener("DOMContentLoaded", function () {
       renderStorefront();
-      setupBackNavigationGuard();
-      bindRazorpayCheckoutTracking();
       checkPaymentReturnAndUnlock();
       startFlashSaleTimer();
       startRecentPurchaseNotifications();
