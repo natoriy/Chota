@@ -10,7 +10,7 @@
 
   <script>
     // ==========================================
-    // LOCKED CONFIG (B's Pixels, Price & Links)
+    // LOCKED CONFIG (Same Link + Preview.PNG)
     // ==========================================
     const SITE_CONFIG = {
       checkoutUrl: "https://superprofile.bio/vp/yjQYvP_k?checkout=true",
@@ -19,6 +19,7 @@
       mrpPriceText: "₹699",
       numericAmount: 99,
       heroBannerUrl: "banner.PNG",
+      previewUrl: "Preview.PNG",
       pixelIds: [
         "2359502918180205",
         "1921547002553870",
@@ -418,6 +419,35 @@
       padding: 0 16px;
       position: relative;
       z-index: 3;
+    }
+
+    /* 16:10 Preview Card */
+    .preview-card {
+      background: linear-gradient(180deg, #1b0509 0%, #100305 100%);
+      border: 1.5px solid var(--border-crimson);
+      border-radius: 16px;
+      padding: 12px;
+      margin-bottom: 18px;
+      box-shadow: 0 0 20px rgba(255, 30, 56, 0.18);
+    }
+
+    .preview-label {
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-bottom: 8px;
+    }
+
+    .preview-img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      display: block;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 1px solid rgba(245, 185, 53, 0.35);
+      background: #140307;
     }
 
     .trust-strip {
@@ -920,6 +950,18 @@
     </div>
 
     <div class="body-section">
+      <!-- 16:10 Bundle Preview Section -->
+      <div class="preview-card" id="previewSection">
+        <div class="preview-label">Bundle Preview</div>
+        <img
+          id="previewImg"
+          class="preview-img"
+          src="Preview.PNG"
+          alt="Bundle Preview"
+          onerror="document.getElementById('previewSection').style.display='none';"
+        />
+      </div>
+
       <div class="trust-strip">
         <div class="trust-item">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#f5b935" stroke-width="2.5">
@@ -1076,6 +1118,9 @@
 
     // Apply Config on Load
     document.getElementById("heroImg").src = SITE_CONFIG.heroBannerUrl;
+    if (SITE_CONFIG.previewUrl) {
+      document.getElementById("previewImg").src = SITE_CONFIG.previewUrl;
+    }
     document.getElementById("priceDisplay").textContent = SITE_CONFIG.salePriceText;
     document.getElementById("mrpDisplay").textContent = SITE_CONFIG.mrpPriceText;
     document.getElementById("stickySalePrice").textContent = SITE_CONFIG.salePriceText;
@@ -1100,7 +1145,6 @@
       } catch (e) {}
     }
 
-    // Direct Redirect to B's Checkout Link
     function triggerDirectCheckout() {
       if (isRedirectingToCheckout) return;
       isRedirectingToCheckout = true;
